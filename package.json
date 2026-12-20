@@ -1,0 +1,11 @@
+{
+  "name": "ucan-blok",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Uçan Blok — Anadolu Blockchain Bridge'26 stant oyunu",
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node --test"
+  }
+}

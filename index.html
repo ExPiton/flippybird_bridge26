@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0A1834">
+  <title>Uçan Blok · Anadolu Blockchain</title>
+  <link rel="icon" type="image/svg+xml" href="assets/ikon-beyaz.svg">
+  <link rel="preload" href="assets/fonts/Archivo-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body class="is-loading">
+  <div id="loading" class="loading" role="status">
+    <img class="loading-icon" src="assets/ikon-beyaz.svg" alt="" draggable="false">
+    <p class="loading-text" data-t="loading">Yükleniyor…</p>
+    <noscript><p class="loading-text">Bu oyun JavaScript gerektirir.</p></noscript>
+  </div>
+
+  <div id="app" class="app">
+    <!-- Sol panel: liderlik tablosu -->
+    <aside id="panel-left" class="panel panel-left" aria-label="Liderlik tablosu">
+      <h2 class="panel-title" data-t="boardTitle"></h2>
+      <ol id="board" class="board board-panel"></ol>
+      <p id="board-note" class="panel-note"></p>
+    </aside>
+
+    <!-- Orta: 9:16 oyun alanı -->
+    <main class="stage-wrap">
+      <div id="stage" class="stage">
+        <canvas id="game-canvas" class="game-canvas" aria-label="Uçan Blok oyun alanı"></canvas>
+
+        <div id="hud" class="hud" hidden>
+          <div id="score" class="score" aria-live="polite">
+            <span id="score-num" class="score-num">0</span>
+            <span class="score-label" data-t="scoreLabel"></span>
+          </div>
+          <p id="hint" class="hint" data-t="hint"></p>
+        </div>
+
+        <div id="test-badge" class="test-badge" data-t="testMode" hidden></div>
+
+        <button id="mute-btn" class="icon-btn mute-btn" type="button" aria-pressed="false">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+
+        <!-- Bekleme (attract) ekranı -->
+        <section id="screen-attract" class="screen screen-attract" hidden>
+          <div class="attract-top">
+            <img class="attract-logo" src="assets/logo-yatay-beyaz.svg" alt="Anadolu Blockchain" draggable="false" data-admin-hold>
+          </div>
+          <div class="attract-center">
+            <img class="happy-bird bob" src="assets/player-happy.svg" alt="Blokkuş" draggable="false">
+            <h1 class="title"><span>UÇAN</span><span>BLOK</span></h1>
+            <p id="attract-prize" class="attract-prize"></p>
+          </div>
+          <div class="attract-bottom">
+            <p class="cta pulse" data-t="attractCta"></p>
+            <p class="cta-sub" data-t="attractSub"></p>
+            <button id="attract-board-btn" class="btn btn-ghost narrow-only" type="button" data-t="attractBoardButton"></button>
+          </div>
+        </section>
+
+        <!-- Katılım şartları: X takibi + WhatsApp grubu -->
+        <section id="screen-join" class="screen screen-card" hidden>
+          <div class="card join-card">
+            <h2 class="card-title" data-t="joinTitle"></h2>
+            <p class="join-intro" data-t="joinIntro"></p>
+            <ol class="join-steps">
+              <li class="join-step">
+                <span class="join-num" aria-hidden="true">1</span>
+                <div id="join-qr-x" class="join-qr"></div>
+                <strong id="join-x-text" class="join-label"></strong>
+                <span class="join-sub" data-t="joinScan"></span>
+              </li>
+              <li class="join-step">
+                <span class="join-num" aria-hidden="true">2</span>
+                <div id="join-qr-wa" class="join-qr"></div>
+                <strong class="join-label" data-t="joinWhatsapp"></strong>
+                <span id="join-wa-sub" class="join-sub"></span>
+              </li>
+            </ol>
+            <p class="join-check" data-t="joinCheck"></p>
+            <div class="actions">
+              <button id="join-cancel" class="btn btn-ghost" type="button" data-t="cancel"></button>
+              <button id="join-done" class="btn btn-primary" type="button" data-t="joinDone"></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Kayıt ekranı -->
+        <section id="screen-register" class="screen screen-card" hidden>
+          <form id="register-form" class="card" novalidate autocomplete="off">
+            <h2 class="card-title" data-t="registerTitle"></h2>
+            <label class="field">
+              <span class="field-label" data-t="nickLabel"></span>
+              <input id="nick-input" class="input" name="nick" type="text" maxlength="16" autocomplete="off"
+                     autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
+            </label>
+            <div id="new-player-fields" class="new-player-fields">
+              <label class="field">
+                <span id="social-label" class="field-label" data-t="socialLabel"></span>
+                <span class="at-input"><span class="at">@</span><input id="social-input" class="input" name="social" type="text"
+                     maxlength="60" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></span>
+              </label>
+              <label class="consent">
+                <input id="consent-input" type="checkbox" name="consent">
+                <span id="consent-text" data-t="consent"></span>
+              </label>
+              <p class="small muted" data-t="privacyNote"></p>
+            </div>
+            <div id="returning-box" class="returning-box" hidden>
+              <p id="returning-title" class="returning-title"></p>
+              <p id="returning-text" class="returning-text"></p>
+              <p id="returning-plays" class="returning-plays"></p>
+            </div>
+            <p id="register-error" class="form-error" role="alert"></p>
+            <div class="actions">
+              <button id="register-cancel" class="btn btn-ghost" type="button" data-t="cancel"></button>
+              <button id="register-submit" class="btn btn-primary" type="submit" data-t="continue"></button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Ödül kodu / başlamaya hazır -->
+        <section id="screen-code" class="screen screen-card" hidden>
+          <div class="card card-center">
+            <h2 id="code-title" class="card-title"></h2>
+            <p class="code-label" data-t="codeLabel"></p>
+            <div id="code-digits" class="code-digits"></div>
+            <p class="code-explain" data-t="codeExplain"></p>
+            <p id="code-plays" class="plays"></p>
+            <div class="actions actions-center">
+              <button id="code-start" class="btn btn-primary btn-big" type="button" data-t="start"></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Oyun sonu -->
+        <section id="screen-over" class="screen screen-card" hidden>
+          <div class="card card-center over-card">
+            <h2 class="card-title" data-t="overTitle"></h2>
+            <div class="over-score"><span id="over-score">0</span><span class="unit" data-t="scoreLabel"></span></div>
+            <p id="over-newbest" class="badge-new" data-t="overNewBest" hidden></p>
+            <dl id="over-stats" class="stats"></dl>
+            <div id="over-prize" class="over-prize" hidden></div>
+            <p id="over-note" class="over-note"></p>
+            <div class="actions">
+              <button id="over-finish" class="btn btn-ghost" type="button" data-t="finish"></button>
+              <button id="over-again" class="btn btn-primary" type="button"></button>
+            </div>
+            <p id="over-keyhint" class="key-hint" data-t="keyHint"></p>
+            <div class="idle-bar" aria-hidden="true"><div id="over-idle" class="idle-fill"></div></div>
+          </div>
+        </section>
+
+        <!-- Dar ekranda liderlik tablosu -->
+        <section id="screen-board" class="screen screen-card" hidden>
+          <div class="card board-card">
+            <h2 class="card-title" data-t="boardTitle"></h2>
+            <ol id="board-mobile" class="board board-compact"></ol>
+            <div id="prizes-mobile" class="prize-cards prize-cards-compact"></div>
+            <div class="actions actions-center">
+              <button id="board-back" class="btn btn-ghost" type="button" data-t="boardBack"></button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Sağ panel: logo, ödüller, nasıl oynanır -->
+    <aside id="panel-right" class="panel panel-right" aria-label="Ödüller">
+      <img id="brand-logo" class="brand-logo" src="assets/logo-yatay-beyaz.svg" alt="Anadolu Blockchain" draggable="false" data-admin-hold>
+      <h2 class="panel-title" data-t="prizesTitle"></h2>
+      <div id="prize-cards" class="prize-cards"></div>
+      <div id="join-panel" class="join-panel" hidden>
+        <h2 class="panel-title" data-t="joinPanelTitle"></h2>
+        <div class="join-panel-grid">
+          <figure class="join-mini"><div id="join-mini-x" class="join-qr"></div><figcaption id="join-mini-x-text"></figcaption></figure>
+          <figure class="join-mini"><div id="join-mini-wa" class="join-qr"></div><figcaption data-t="joinWhatsapp"></figcaption></figure>
+        </div>
+      </div>
+      <div id="howto" class="howto">
+        <span class="howto-label" data-t="howTo"></span>
+        <strong class="howto-keys" data-t="howToKeys"></strong>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Ödül ekranı (tam ekran) -->
+  <section id="screen-prize" class="fullscreen prize-screen" hidden>
+    <canvas id="rain-canvas" class="rain-canvas" aria-hidden="true"></canvas>
+    <div class="prize-content">
+      <p class="prize-congrats" data-t="prizeCongrats"></p>
+      <img class="happy-bird bob prize-bird" src="assets/player-happy.svg" alt="" draggable="false">
+      <h2 id="prize-name" class="prize-name"></h2>
+      <p id="prize-nick" class="prize-nick"></p>
+      <div class="prize-code">
+        <span class="prize-code-label" data-t="prizeCodeLabel"></span>
+        <strong id="prize-code" class="prize-code-digits"></strong>
+      </div>
+      <p id="prize-show" class="prize-show" data-t="prizeShow"></p>
+      <button id="prize-ok" class="btn btn-primary btn-big" type="button" data-t="prizeOk"></button>
+    </div>
+  </section>
+
+  <!-- Final ekranı (tam ekran) -->
+  <section id="screen-final" class="fullscreen final-screen" hidden>
+    <header class="final-header">
+      <img class="final-logo" src="assets/logo-yatay-beyaz.svg" alt="Anadolu Blockchain" draggable="false" data-admin-hold>
+      <h1 class="final-title" data-t="finalTitle"></h1>
+      <p class="final-subtitle" data-t="finalSubtitle"></p>
+    </header>
+    <div id="podium" class="podium"></div>
+    <ol id="final-list" class="final-list"></ol>
+    <p id="final-empty" class="final-empty" data-t="finalEmpty" hidden></p>
+    <p class="final-thanks" data-t="finalThanks"></p>
+  </section>
+
+  <!-- Yönetici paneli ve diyaloglar admin.js / ui.js tarafından doldurulur -->
+  <div id="admin" class="admin" hidden></div>
+  <div id="dialog-root"></div>
+</body>
+</html>
