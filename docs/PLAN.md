@@ -59,3 +59,4 @@
 28. Şartlar ayarlardan kapatılabilir; kapalıyken QR ekranı atlanır.
 29. Kayıt şeması 2'ye çıktı. Şema 1 kayıtları açılışta taşınır: `mousepad` → `prizes.mousepad`, sıralama ödülü alanları atılır, mousepad iade sayacı korunur.
 30. **Şapka (9 adet) eklendi.** Değer sırası stok sayısına göre varsayıldı: mousepad < şapka < mouse < termos. Eşikler simülasyonla: Normal **55** (diğer ödüllerle aynı hızda, ~135–375. oyuncuda biter), Kolay **75**, Zor **35** (~300 oyuncuda %3). Şapkadan önce kaydedilmiş veriler açılınca şapka stoğu tam (9) başlar; şema sürümü değişmedi.
+31. **Herkesin tek hakkı var** (ekip isteği; önce 3'tü). Oyun sonunda "Tekrar oyna" çıkmaz. Yönetici "+1 hak" verebilir. Eşikler değişmedi; tek hakla eşiği geçen oyuncu oranı düşer (Normal'de mousepad ≈%7–14, şapka ≈%0,6–3, mouse ≈%0,1–1,7, termos ≈%0–0,8), stoklar daha geç biter. `tools/esik-simulasyonu.mjs` artık ayardaki hak sayısını kullanır.

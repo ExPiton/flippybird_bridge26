@@ -121,7 +121,7 @@ Bilgisayarı prize takılı tut. Bildirimleri de kapat (macOS: Rahatsız Etmeyin
 
 **Kurallar:**
 
-- Her oyuncunun **3 oynama hakkı** vardır. Ekip, yönetici panelinden ek hak verebilir.
+- Her oyuncunun **tek oynama hakkı** vardır; oyun sonunda "Tekrar oyna" düğmesi çıkmaz. Aynı takma adla geri gelen oyuncuya "hakkın bitti" denir. Gerekirse ekip yönetici panelinden ek hak verebilir (Oyuncular → +1 hak) ya da Ayarlar'dan hak sayısını artırabilir.
 - Hak, tur bittiğinde düşer. Oyun sırasında sayfa yenilenirse ya da elektrik giderse **hak gitmez**.
 - Sıralamada oyuncunun en iyi skoru sayılır. Eşitlikte o skora **önce ulaşan** üstte yer alır.
 
@@ -144,16 +144,16 @@ Bilgisayarı prize takılı tut. Bildirimleri de kapat (macOS: Rahatsız Etmeyin
 
 **Eşikler ve stok tahmini**
 
-Termos, mouse ve mousepad eşikleri (90 / 70 / 20) etkinlik ekibinin kararı. Şapka eşiğini (55) simülasyonla, diğer ödüllerle aşağı yukarı aynı hızda bitecek şekilde seçtim. Stokların ne kadar dayanacağını tahmin etmek için insan gibi zamanlama hatası yapan sanal oyuncularla oyunu binlerce kez oynattım. Oyuncuların becerisi farklı olsun diye dört ayrı kitle denedim, her oyuncu 3 tur oynadı.
+Termos, mouse ve mousepad eşikleri (90 / 70 / 20) etkinlik ekibinin kararı. Şapka eşiğini (55) simülasyonla, diğer ödüllerle aşağı yukarı aynı hızda bitecek şekilde seçtim. Stokların ne kadar dayanacağını tahmin etmek için insan gibi zamanlama hatası yapan sanal oyuncularla oyunu binlerce kez oynattım. Oyuncuların becerisi farklı olsun diye dört ayrı kitle denedim. Eşikler herkesin 3 hakkı varken seçildi. Artık herkesin **tek hakkı** var, bu yüzden eşiği geçen oyuncu daha az olur:
 
-| Ödül (eşik) | Oyuncuların ne kadarı geçer | Stok yaklaşık kaçıncı oyuncuda biter |
+| Ödül (eşik) | Oyuncuların ne kadarı geçer (tek hakla) | Stok yaklaşık kaçıncı oyuncuda biter |
 | --- | --- | --- |
-| Mousepad (20) | %20–34 | 150–250 |
-| Şapka (55) | %2–7 | 135–375 |
-| Mouse (70) | %1–3 | 160–450 |
-| Termos (90) | %0,3–1,6 | 190–1200 |
+| Mousepad (20) | %7–14 | 370–700 |
+| Şapka (55) | %0,6–3 | 310–1500 |
+| Mouse (70) | %0,1–1,7 | 290'dan sonra |
+| Termos (90) | %0–0,8 | 400'den sonra |
 
-Yani 150–250'den fazla ziyaretçi beklenirse ödüller etkinlik bitmeden tükenebilir. Simülasyonun ~300 oyuncu için önerisi 30 / 80 / 100 idi.
+Yani birkaç yüz ziyaretçide stokların çoğu etkinlik sonuna kadar dayanır. Ödüller hiç gitmiyorsa eşikleri düşür.
 
 Yönetici panelinde hazır zorluk seviyeleri var:
 

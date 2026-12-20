@@ -81,7 +81,7 @@ function population(n, medianSigma, spread, seed) {
   for (let i = 0; i < n; i++) {
     const sigma = medianSigma * Math.exp(gauss(rng) * spread);
     let b = 0;
-    for (let k = 0; k < 3; k++) {
+    for (let k = 0; k < settings.playsPerPlayer; k++) {
       const s = playRound(sigma * Math.pow(0.92, k), Math.floor(rng() * 2 ** 31));
       if (k === 0) first.push(s);
       b = Math.max(b, s);

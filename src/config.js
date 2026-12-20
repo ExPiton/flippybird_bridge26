@@ -62,7 +62,7 @@ export const DEFAULT_SETTINGS = {
     xHandle: 'anaublockchain',  // @ olmadan
     whatsappUrl: 'https://chat.whatsapp.com/GnNd9TcagSoHldGiOONpXo?mode=gi_t', // boşsa QR yerine "ekipten iste" yazar
   },
-  playsPerPlayer: 3,
+  playsPerPlayer: 1,          // herkesin tek hakkı var; yönetici panelinden +1 hak verilebilir
   sound: true,
 };
 
@@ -228,7 +228,7 @@ export const TEXTS = {
   returningAsk: 'Bu takma ad kayıtlı. Sen misin?',
   returningYes: 'Evet, benim',
   remainingPlays: (n) => `Kalan hakkın: ${n}`,
-  noPlaysLeft: 'Oynama hakkın bitti. Ek hak için standdaki ekibe danışabilirsin.',
+  noPlaysLeft: 'Herkesin tek oynama hakkı var ve seninkini kullandın. Teşekkürler!',
   disqualified: 'Bu takma adla oynanamıyor. Lütfen ekibe danış.',
   errors: {
     too_short: 'Takma ad en az 2 karakter olmalı.',
@@ -258,7 +258,7 @@ export const TEXTS = {
   overPrizeNew: (name) => `${name} kazandın! Teslim bekliyor`,
   overPrizeHave: (name, delivered) => `${name} (${delivered ? 'teslim edildi' : 'teslim bekliyor'})`,
   overNext: (name, threshold) => `Sonraki hedef: ${threshold} blok → ${name}`,
-  overNoPlays: 'Hakların bitti. Katıldığın için teşekkürler!',
+  overNoPlays: 'Oynama hakkın bitti. Katıldığın için teşekkürler!',
   overTestNote: 'Test modu: bu tur kaydedilmedi.',
   again: 'TEKRAR OYNA',
   againWithCount: (n) => `TEKRAR OYNA (${n})`,

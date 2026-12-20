@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { PROFANITY, buildSettings } from '../src/config.js';
 import * as P from '../src/prizes.js';
 
-const settings = buildSettings({});
+// Varsayılan 1 hak; çok turlu senaryolar (ödül toplama, sıralama) için testler 3 hakla çalışır.
+const settings = buildSettings({ playsPerPlayer: 3 });
 const T0 = 1_800_000_000_000;
 
 /** Yeni durum + verilen adlarla oyuncular. */
@@ -91,6 +92,19 @@ describe('kayıt ve kod', () => {
 });
 
 describe('oynama hakkı', () => {
+  test('varsayılan: herkesin tek hakkı var, ikinci tur kaydedilmez', () => {
+    const defaults = buildSettings({});
+    assert.equal(defaults.playsPerPlayer, 1);
+    let { state, ids } = withPlayers(['Ali']);
+    const r1 = play(state, ids.Ali, 25, T0 + 10, defaults);
+    assert.equal(r1.result.ok, true);
+    assert.equal(r1.result.remaining, 0);
+    assert.equal(r1.result.prizeWon, 'mousepad');
+    const r2 = play(r1.state, ids.Ali, 80, T0 + 11, defaults);
+    assert.equal(r2.result.ok, false);
+    assert.equal(r2.result.error, 'no_plays');
+  });
+
   test('her tur bir hak düşürür; hak bitince tur kaydedilmez', () => {
     let { state, ids } = withPlayers(['Ali']);
     const id = ids.Ali;
@@ -180,7 +194,7 @@ describe('eşik ödülleri', () => {
   });
 
   test('allowStacking kapalı: kişi başı tek ödül', () => {
-    const one = buildSettings({ 'prizes.allowStacking': false });
+    const one = buildSettings({ 'prizes.allowStacking': false, playsPerPlayer: 3 });
     let { state, ids } = withPlayers(['Ali']);
     state = play(state, ids.Ali, 35, T0 + 10, one).state;
     const r = play(state, ids.Ali, 150, T0 + 11, one);
