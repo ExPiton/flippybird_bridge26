@@ -60,7 +60,7 @@ export const DEFAULT_SETTINGS = {
   requirements: {
     enabled: true,
     xHandle: 'anaublockchain',  // @ olmadan
-    whatsappUrl: '',            // ör. https://chat.whatsapp.com/... (boşsa QR yerine "ekipten iste" yazar)
+    whatsappUrl: 'https://chat.whatsapp.com/GnNd9TcagSoHldGiOONpXo?mode=gi_t', // boşsa QR yerine "ekipten iste" yazar
   },
   playsPerPlayer: 3,
   sound: true,
@@ -217,10 +217,10 @@ export const TEXTS = {
   nickLabel: 'Takma ad',
   nickPlaceholder: 'ör. KüpUstası',
   socialLabel: 'Instagram veya X kullanıcı adı (isteğe bağlı)',
-  socialLabelX: 'X kullanıcı adın (takip kontrolü için)',
+  socialLabelX: 'X kullanıcı adın (isteğe bağlı)',
   socialPlaceholder: 'kullaniciadi',
   consent: 'Takma adım ve skorum etkinlik boyunca ekranda gösterilecek. Bilgilerim sadece bu cihazda tutulur ve etkinlikten sonra silinir.',
-  consentX: 'Takma adım ve skorum etkinlik boyunca ekranda gösterilecek. X kullanıcı adım yalnızca takip kontrolü için kaydedilir. Bilgilerim sadece bu cihazda tutulur ve etkinlikten sonra silinir.',
+  consentX: 'Takma adım ve skorum etkinlik boyunca ekranda gösterilecek. X kullanıcı adımı yazarsam yalnızca takip kontrolü için kaydedilir. Bilgilerim sadece bu cihazda tutulur ve etkinlikten sonra silinir.',
   privacyNote: 'Telefon, e-posta ya da gerçek adını istemiyoruz.',
   cancel: 'Vazgeç',
   continue: 'Devam',

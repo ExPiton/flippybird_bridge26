@@ -53,9 +53,9 @@
 ### Katılım şartları
 
 24. Şartlar doğrulanamaz (internet yok, X/WhatsApp'a bağlanmıyoruz). Ziyaretçi QR'ları okutup "İKİSİNİ DE YAPTIM"a basar; **ekip ödül teslim ederken** telefonundan kontrol eder.
-25. Bu yüzden şartlar açıkken X kullanıcı adı **zorunlu**. Geri gelen oyuncudan tekrar istenmez.
-26. X hesabı `anaublockchain` (kullanıcının yazdığı gibi; aramada doğrulanamadı). WhatsApp bağlantısı bilinmiyor: yönetici panelinden girilir, boşken QR yerine "bağlantıyı ekipten iste" yazar.
+25. X kullanıcı adı **isteğe bağlı** (önce zorunluydu, ekip isteğiyle değişti). Takip, ödül tesliminde oyuncunun telefonundan kontrol edilir.
+26. X hesabı `anaublockchain` (kullanıcının yazdığı gibi; aramada doğrulanamadı). WhatsApp grup bağlantısı `config.js` içinde varsayılan olarak tanımlı; yönetici panelinden değiştirilebilir, boşken QR yerine "bağlantıyı ekipten iste" yazar.
 27. QR kodları internetsiz, `src/qr.js` ile üretilir (bayt modu, hata düzeltme M, sürüm 1–10 → 213 karaktere kadar bağlantı).
-28. Şartlar ayarlardan kapatılabilir; kapalıyken QR ekranı atlanır, X kullanıcı adı isteğe bağlı olur.
+28. Şartlar ayarlardan kapatılabilir; kapalıyken QR ekranı atlanır.
 29. Kayıt şeması 2'ye çıktı. Şema 1 kayıtları açılışta taşınır: `mousepad` → `prizes.mousepad`, sıralama ödülü alanları atılır, mousepad iade sayacı korunur.
 30. **Şapka (9 adet) eklendi.** Değer sırası stok sayısına göre varsayıldı: mousepad < şapka < mouse < termos. Eşikler simülasyonla: Normal **55** (diğer ödüllerle aynı hızda, ~135–375. oyuncuda biter), Kolay **75**, Zor **35** (~300 oyuncuda %3). Şapkadan önce kaydedilmiş veriler açılınca şapka stoğu tam (9) başlar; şema sürümü değişmedi.

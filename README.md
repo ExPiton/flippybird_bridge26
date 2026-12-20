@@ -105,7 +105,7 @@ Bilgisayarı prize takılı tut. Bildirimleri de kapat (macOS: Rahatsız Etmeyin
    - Aynı iki QR, sağ panelde sürekli durur; sırada bekleyenler önceden halledebilir.
 3. **Kayıt:**
    - Ziyaretçi bir takma ad yazar (2–16 karakter; uygunsuz kelimeler reddedilir).
-   - **X kullanıcı adını yazar (zorunlu).** Ekip ödül verirken takibi bununla kontrol eder.
+   - İsterse X kullanıcı adını yazar (isteğe bağlı). Yazarsa ekip ödül verirken takibi bununla da kontrol edebilir.
    - Onay kutusunu işaretler.
    - Telefon, e-posta ya da gerçek ad istenmez.
 4. **Ödül kodu:** Her oyuncuya 4 haneli bir kod verilir. Ödül teslim alırken bu kodu ekibe gösterir.
@@ -199,7 +199,7 @@ Bunlar bir modelin sonuçları, gerçek ziyaretçiler daha iyi ya da daha kötü
 
 **Ödül teslim ederken kontrol et:**
 1. Ekrandaki ödül kodu, paneldeki kodla aynı mı?
-2. Oyuncunun yazdığı X kullanıcı adı @anaublockchain'i takip ediyor mu? (Telefonundan göstersin.)
+2. Oyuncu X'te @anaublockchain'i takip ediyor mu? (Telefonundan göstersin.)
 3. WhatsApp grubunda mı? (Telefonundan göstersin.)
 
 **Yarışma**
@@ -223,9 +223,9 @@ Bunlar bir modelin sonuçları, gerçek ziyaretçiler daha iyi ya da daha kötü
 - Her ödülün stoğu ve eşiği (blok sayısı) ayrı ayrı.
 - Bir oyuncunun farklı ödülleri toplayıp toplayamayacağı.
 - **Katılım şartları:**
-  - Açık/kapalı. Kapalıyken QR ekranı atlanır ve X kullanıcı adı isteğe bağlı olur.
+  - Açık/kapalı. Kapalıyken QR ekranı atlanır. X kullanıcı adı her iki durumda da isteğe bağlı.
   - Takip edilecek X hesabı (varsayılan `anaublockchain`).
-  - **WhatsApp grup bağlantısı.** Boşken QR yerine "bağlantıyı ekipten iste" yazar. Bağlantıyı WhatsApp'ta grup bilgisi → "Bağlantı ile davet et" kısmından kopyala.
+  - **WhatsApp grup bağlantısı.** Varsayılan olarak grubun bağlantısı tanımlı. Grup bağlantısı sıfırlanırsa yenisini buraya yapıştır. Boşken QR yerine "bağlantıyı ekipten iste" yazar. Bağlantıyı WhatsApp'ta grup bilgisi → "Bağlantı ile davet et" kısmından kopyala.
 - Oyuncu başına oynama hakkı.
 - Ses.
 - Oyunun fiziği ve zorluğu: yerçekimi, zıplama, hız, boşluk yüksekliği ve diğerleri.
@@ -258,7 +258,7 @@ Kaydet'e basınca değişiklik hemen uygulanır. **Varsayılanlara dön**, `src/
 3. Yönetici paneli → Yarışma → **Test modu**'nu aç, birkaç tur oyna, sonra **kapat**.
 4. Yönetici paneli → Ayarlar'da:
    - Zorluk seviyesini, ödül stoklarını ve eşiklerini kontrol et.
-   - **WhatsApp grup bağlantısını yapıştır** ve X hesabının doğru olduğunu kontrol et.
+   - WhatsApp grup bağlantısının ve X hesabının doğru olduğunu kontrol et.
 5. Kendi telefonunla iki QR kodu da okut: X profili ve WhatsApp grubu açılmalı.
 6. Hoparlörü ve sesi dene. Ses kapalıysa **M** tuşuna bas.
 7. Gün içinde: Yarışma → **Eşikler ve stok** tablosuna arada bak; ödüller çok hızlı ya da hiç gitmiyorsa eşikleri değiştir.

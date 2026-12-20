@@ -481,7 +481,7 @@ async function boot() {
       ui.el.nick.focus();
       return;
     }
-    const social = P.validateSocial(ui.el.social.value, { required: settings.requirements.enabled });
+    const social = P.validateSocial(ui.el.social.value, { required: false }); // X kullanıcı adı isteğe bağlı
     if (!social.ok) {
       ui.setRegisterError(TEXTS.errors[social.error]);
       ui.el.social.focus();
